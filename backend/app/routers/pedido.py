@@ -4,6 +4,7 @@ from fastapi import (
 )
 
 from app.schemas.pedido import (PedidoCreate)
+from app.schemas.pago import PagoRequest
 
 from app.services.pedido import (pedido)
 
@@ -46,6 +47,26 @@ def crear_pedido(
 
         return pedido.crear_pedido(
             pedido.items
+        )
+
+    except ValueError as e:
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(e)
+        )
+    
+@router.patch("/{pedido_id}/pagar")
+def pagar_pedido(
+    pedido_id: int,
+    pago: PagoRequest
+):
+
+    try:
+
+        return pedido.pagar_pedido(
+            pedido_id,
+            pago.metodo_pago
         )
 
     except ValueError as e:
